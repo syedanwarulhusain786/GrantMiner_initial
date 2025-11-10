@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+
+{% block title %}Profile - Grant Matcher{% endblock %}
+
+{% block main_content %}
+<div class="row justify-content-center">
+    <div class="col-xl-8 col-lg-9 col-md-10 col-sm-11">
+        <div class="card border-0 shadow-lg" data-aos="fade-up">
+            <div class="card-header text-center py-4" style="background: linear-gradient(135deg, #c084fc 0%, #a855f7 100%); color: white;">
+                <h3 class="mb-0">
+                    <i class="bi bi-person-circle"></i> Edit Your Profile
+                </h3>
+                <p class="mb-0 mt-2 opacity-75">Complete your profile for better matches</p>
+            </div>
+            <div class="card-body p-4">
+                <form method="post" class="needs-validation" novalidate>
+                    {% csrf_token %}
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <label for="{{ form.role.id_for_label }}" class="form-label fw-semibold">
+                                <i class="bi bi-person-badge me-2"></i>Role
+                            </label>
+                            {{ form.role }}
+                            {% if form.role.errors %}
+                                <div class="text-danger small mt-1">{{ form.role.errors }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <label for="{{ form.location.id_for_label }}" class="form-label fw-semibold">
+                                <i class="bi bi-geo-alt me-2"></i>Location
+                            </label>
+                            {{ form.location }}
+                            {% if form.location.errors %}
+                                <div class="text-danger small mt-1">{{ form.location.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="{{ form.interests.id_for_label }}" class="form-label fw-semibold">
+                            <i class="bi bi-tags me-2"></i>Interests
+                        </label>
+                        {{ form.interests }}
+                        <div class="form-text">
+                            <i class="bi bi-info-circle me-1"></i>Enter your interests separated by commas (e.g., education, healthcare, technology)
+                        </div>
+                        {% if form.interests.errors %}
+                            <div class="text-danger small mt-1">{{ form.interests.errors }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="{{ form.eligibility.id_for_label }}" class="form-label fw-semibold">
+                            <i class="bi bi-check-circle me-2"></i>Eligibility Criteria
+                        </label>
+                        {{ form.eligibility }}
+                        <div class="form-text">
+                            <i class="bi bi-info-circle me-1"></i>Describe your eligibility criteria for grants (e.g., nonprofit status, geographic location, project type)
+                        </div>
+                        {% if form.eligibility.errors %}
+                            <div class="text-danger small mt-1">{{ form.eligibility.errors }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="d-flex justify-content-between">
+                        <a href="{% url 'users:dashboard' %}" class="btn btn-outline-secondary btn-lg">
+                            <i class="bi bi-arrow-left me-2"></i>Back to Dashboard
+                        </a>
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="bi bi-check-lg me-2"></i>Save Changes
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Profile Tips -->
+        <div class="card border-0 mt-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="card-body">
+                <h6 class="text-muted mb-3">
+                    <i class="bi bi-lightbulb me-2"></i>Profile Tips
+                </h6>
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <div class="d-flex align-items-start">
+                            <i class="bi bi-star-fill text-warning me-2 mt-1"></i>
+                            <div>
+                                <small class="fw-semibold">Be Specific</small>
+                                <div class="text-muted small">Detailed interests get better matches</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="d-flex align-items-start">
+                            <i class="bi bi-geo-alt-fill text-primary me-2 mt-1"></i>
+                            <div>
+                                <small class="fw-semibold">Location Matters</small>
+                                <div class="text-muted small">Include your geographic focus</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="d-flex align-items-start">
+                            <i class="bi bi-arrow-repeat text-success me-2 mt-1"></i>
+                            <div>
+                                <small class="fw-semibold">Keep Updated</small>
+                                <div class="text-muted small">Regular updates improve matching</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

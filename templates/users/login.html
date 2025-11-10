@@ -1,0 +1,211 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Login - Grant Matcher{% endblock %}
+
+{% block extra_css %}
+<style>
+body {
+    background: #ffffff !important;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="min-vh-100 d-flex">
+    <!-- Left Side - Company Branding (70%) -->
+    <div class="col-lg-8 col-md-7 d-none d-md-flex align-items-center justify-content-center" style="background: linear-gradient(135deg, #6bb6ff 0%, #4a90e2 100%);">
+        <div class="text-center text-white px-5">
+            <div class="mb-5" data-aos="fade-up">
+                <h1 class="display-2 fw-bold mb-4">
+                    <i class="bi bi-house-heart"></i> Grant Matcher
+                </h1>
+                <h2 class="h3 mb-4 opacity-90">Connecting Organizations with Funding Opportunities</h2>
+                <p class="lead mb-4 opacity-80">Discover grants tailored to your mission and make a meaningful impact in your community.</p>
+            </div>
+            
+            <div class="row text-center" data-aos="fade-up" data-aos-delay="200">
+                <div class="col-4">
+                    <div class="feature-icon mb-3">
+                        <i class="bi bi-search display-4"></i>
+                    </div>
+                    <h5>Smart Matching</h5>
+                    <p class="small opacity-80">AI-powered grant discovery</p>
+                </div>
+                <div class="col-4">
+                    <div class="feature-icon mb-3">
+                        <i class="bi bi-bell display-4"></i>
+                    </div>
+                    <h5>Real-time Alerts</h5>
+                    <p class="small opacity-80">Never miss opportunities</p>
+                </div>
+                <div class="col-4">
+                    <div class="feature-icon mb-3">
+                        <i class="bi bi-graph-up display-4"></i>
+                    </div>
+                    <h5>Track Progress</h5>
+                    <p class="small opacity-80">Monitor your applications</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Side - Login Form (30%) -->
+    <div class="col-lg-4 col-md-5 d-flex align-items-center justify-content-center bg-light">
+        <div class="w-100 px-4 py-5" style="max-width: 400px;">
+            <div class="text-center mb-4" data-aos="fade-up">
+                <h3 class="fw-bold text-primary mb-2">Welcome Back</h3>
+                <p class="text-muted">Sign in to your account</p>
+            </div>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert" data-aos="fade-up">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="post" data-aos="fade-up" data-aos-delay="100">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="username" class="form-label fw-semibold">Username</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-primary text-white">
+                            <i class="bi bi-person"></i>
+                        </span>
+                        <input type="text" class="form-control" id="username" name="username" required>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label for="password" class="form-label fw-semibold">Password</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-primary text-white">
+                            <i class="bi bi-lock"></i>
+                        </span>
+                        <input type="password" class="form-control" id="password" name="password" required>
+                    </div>
+                </div>
+
+                <div class="d-grid mb-4">
+                    <button type="submit" class="btn btn-primary btn-lg fw-semibold">
+                        <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
+                    </button>
+                </div>
+
+                <div class="text-center">
+                    <p class="text-muted mb-0">Don't have an account?</p>
+                    <a href="{% url 'users:register' %}" class="btn btn-outline-primary fw-semibold">
+                        <i class="bi bi-person-plus me-2"></i>Create Account
+                    </a>
+                </div>
+            </form>
+
+            <!-- Demo Account Info -->
+            <div class="mt-4 p-3 bg-info bg-opacity-10 rounded-3" data-aos="fade-up" data-aos-delay="300">
+                <h6 class="text-info fw-semibold mb-2">
+                    <i class="bi bi-info-circle me-2"></i>Demo Account
+                </h6>
+                <p class="small text-muted mb-1"><strong>Username:</strong> admin</p>
+                <p class="small text-muted mb-0"><strong>Password:</strong> admin123</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Custom styles for split-screen layout */
+.min-vh-100 {
+    min-height: 100vh;
+}
+
+.feature-icon {
+    transition: transform 0.3s ease;
+}
+
+.feature-icon:hover {
+    transform: translateY(-5px);
+}
+
+.input-group-text {
+    border-color: #6bb6ff;
+    background-color: #6bb6ff !important;
+}
+
+.form-control {
+    border-left: none;
+    border-color: #dee2e6;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    border-color: #6bb6ff;
+    box-shadow: 0 0 0 0.2rem rgba(107, 182, 255, 0.25);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #6bb6ff 0%, #4a90e2 100%);
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #4a90e2 0%, #6bb6ff 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(107, 182, 255, 0.4);
+}
+
+.btn-outline-primary {
+    border-color: #6bb6ff;
+    color: #6bb6ff;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-primary:hover {
+    background-color: #6bb6ff;
+    border-color: #6bb6ff;
+    transform: translateY(-2px);
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 768px) {
+    .col-lg-8 {
+        display: none !important;
+    }
+    
+    .col-lg-4 {
+        width: 100% !important;
+        background: linear-gradient(135deg, #6bb6ff 0%, #4a90e2 100%) !important;
+        color: white !important;
+    }
+    
+    .bg-light {
+        background: transparent !important;
+    }
+    
+    .text-primary {
+        color: white !important;
+    }
+    
+    .text-muted {
+        color: rgba(255, 255, 255, 0.8) !important;
+    }
+    
+    .form-control {
+        background-color: rgba(255, 255, 255, 0.9);
+    }
+    
+    .btn-outline-primary {
+        border-color: white;
+        color: white;
+    }
+    
+    .btn-outline-primary:hover {
+        background-color: white;
+        color: #6bb6ff;
+    }
+}
+</style>
+{% endblock %}

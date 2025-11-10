@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weekly Grant Summary - Grant Matcher</title>
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #f0fdf4 100%);
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .email-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #c084fc 0%, #a855f7 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 700;
+        }
+        
+        .header p {
+            margin: 10px 0 0 0;
+            opacity: 0.9;
+            font-size: 16px;
+        }
+        
+        .content {
+            padding: 40px 30px;
+        }
+        
+        .summary-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .stat-card {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            border: 2px solid rgba(192, 132, 252, 0.2);
+        }
+        
+        .stat-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: #a855f7;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: #64748b;
+            font-weight: 600;
+        }
+        
+        .grants-section {
+            margin: 30px 0;
+        }
+        
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        
+        .grant-item {
+            background: #f8fafc;
+            border: 2px solid rgba(192, 132, 252, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 15px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .grant-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1e293b;
+            margin: 0 0 10px 0;
+        }
+        
+        .grant-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 10px 0;
+        }
+        
+        .grant-source {
+            background: rgba(192, 132, 252, 0.1);
+            color: #a855f7;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .match-score {
+            background: linear-gradient(135deg, #86efac 0%, #4ade80 100%);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .grant-description {
+            color: #64748b;
+            font-size: 14px;
+            margin: 10px 0;
+        }
+        
+        .cta-button {
+            background: linear-gradient(135deg, #c084fc 0%, #a855f7 100%);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            display: inline-block;
+            margin-top: 10px;
+        }
+        
+        .footer {
+            background: #f8fafc;
+            padding: 30px;
+            text-align: center;
+            border-top: 1px solid #e2e8f0;
+        }
+        
+        .footer p {
+            margin: 0;
+            color: #64748b;
+            font-size: 14px;
+        }
+        
+        .footer a {
+            color: #a855f7;
+            text-decoration: none;
+        }
+        
+        @media (max-width: 600px) {
+            .email-container {
+                margin: 0;
+                border-radius: 0;
+            }
+            
+            .header, .content, .footer {
+                padding: 20px;
+            }
+            
+            .summary-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .grant-meta {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <div class="header">
+            <h1>📊 Weekly Grant Summary</h1>
+            <p>Your personalized funding opportunities this week</p>
+        </div>
+        
+        <div class="content">
+            <div class="summary-stats">
+                <div class="stat-card">
+                    <div class="stat-number">150</div>
+                    <div class="stat-label">New Grants</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">Your Matches</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">78%</div>
+                    <div class="stat-label">Avg Match Score</div>
+                </div>
+            </div>
+            
+            <div class="grants-section">
+                <h2 class="section-title">🎯 Your Top Matches</h2>
+                
+                
+                <div class="grant-item">
+                    <h3 class="grant-title">AI Technology Innovation Grant</h3>
+                    <div class="grant-meta">
+                        <span class="grant-source">FundsforNGOs</span>
+                        <span class="match-score">0.85% Match</span>
+                    </div>
+                    <p class="grant-description">Funding for innovative AI technology solutions in education and healthcare sectors. Supporting organizations that develop artificial intelligence tools and platforms …</p>
+                    <a href="https://example.com/ai-grant" class="cta-button">View Grant →</a>
+                </div>
+                
+            </div>
+            
+            <div style="text-align: center; margin: 30px 0;">
+                <a href="http://127.0.0.1:8000/dashboard/" class="cta-button" style="font-size: 16px; padding: 15px 30px;">
+                    View All Matches →
+                </a>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>
+                <strong>Grant Matcher</strong><br>
+                Your weekly funding opportunity digest<br>
+                <a href="http://127.0.0.1:8000/dashboard/">View Dashboard</a> | 
+                <a href="http://127.0.0.1:8000/settings/">Unsubscribe</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>

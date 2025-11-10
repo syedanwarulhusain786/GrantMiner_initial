@@ -1,0 +1,185 @@
+{% extends 'base.html' %}
+
+{% block title %}My Matches - Grant Matcher{% endblock %}
+
+{% block main_content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2><i class="bi bi-heart"></i> My Grant Matches</h2>
+            <div>
+                <button class="btn btn-success" onclick="generateMatches()">
+                    <i class="bi bi-heart"></i> Generate New Matches
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    {% if matches %}
+        {% for match in matches %}
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h5 class="card-title">{{ match.grant.title }}</h5>
+                            <span class="badge bg-success match-score">{{ match.match_score|floatformat:0 }}%</span>
+                        </div>
+                        
+                        <p class="card-text text-muted">{{ match.grant.description|truncatewords:20 }}</p>
+                        
+                        <div class="mb-2">
+                            <span class="badge bg-primary">{{ match.grant.source }}</span>
+                            {% if match.grant.funding_amount %}
+                                <span class="badge bg-info">{{ match.grant.funding_amount }}</span>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="mb-2">
+                            <small class="text-muted">
+                                <i class="bi bi-building"></i> {{ match.grant.recipient_type }}
+                            </small>
+                        </div>
+                        
+                        {% if match.grant.deadline %}
+                            <div class="mb-2">
+                                <small class="text-muted">
+                                    <i class="bi bi-calendar"></i> Deadline: {{ match.grant.deadline }}
+                                </small>
+                            </div>
+                        {% endif %}
+                        
+                        <div class="mb-3">
+                            <small class="text-muted">
+                                <i class="bi bi-check-circle"></i> {{ match.grant.eligibility|truncatewords:8 }}
+                            </small>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <a href="{% url 'grants:grant_detail' match.grant.id %}" class="btn btn-outline-primary btn-sm">
+                                <i class="bi bi-eye"></i> View Details
+                            </a>
+                            <small class="text-muted">
+                                <i class="bi bi-clock"></i> {{ match.created_at|timesince }} ago
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="col-12">
+            <div class="text-center py-5">
+                <i class="bi bi-heart display-1 text-muted"></i>
+                <h3 class="text-muted mt-3">No Matches Found</h3>
+                <p class="text-muted">We haven't found any grant matches for you yet. Click the button below to generate matches based on your profile.</p>
+                <button class="btn btn-success" onclick="generateMatches()">
+                    <i class="bi bi-heart"></i> Generate Matches
+                </button>
+            </div>
+        </div>
+    {% endif %}
+</div>
+
+<!-- Pagination -->
+{% if page_obj.has_other_pages %}
+    <nav aria-label="Matches pagination">
+        <ul class="pagination justify-content-center">
+            {% if page_obj.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page=1">&laquo; First</a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.previous_page_number }}">Previous</a>
+                </li>
+            {% endif %}
+            
+            <li class="page-item active">
+                <span class="page-link">
+                    Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+                </span>
+            </li>
+            
+            {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.next_page_number }}">Next</a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}">Last &raquo;</a>
+                </li>
+            {% endif %}
+        </ul>
+    </nav>
+{% endif %}
+
+<!-- Match Statistics -->
+{% if matches %}
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="bi bi-graph-up"></i> Match Statistics</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row text-center">
+                        <div class="col-md-3">
+                            <h4 class="text-primary">{{ matches|length }}</h4>
+                            <p class="text-muted">Total Matches</p>
+                        </div>
+                        <div class="col-md-3">
+                            <h4 class="text-success">
+                                {% for match in matches %}
+                                    {% if match.match_score >= 0.8 %}{{ forloop.counter0|add:1 }}{% endif %}
+                                {% endfor %}
+                            </h4>
+                            <p class="text-muted">High Matches (80%+)</p>
+                        </div>
+                        <div class="col-md-3">
+                            <h4 class="text-warning">
+                                {% for match in matches %}
+                                    {% if match.match_score >= 0.6 and match.match_score < 0.8 %}{{ forloop.counter0|add:1 }}{% endif %}
+                                {% endfor %}
+                            </h4>
+                            <p class="text-muted">Good Matches (60-79%)</p>
+                        </div>
+                        <div class="col-md-3">
+                            <h4 class="text-info">
+                                {% for match in matches %}
+                                    {% if match.match_score < 0.6 %}{{ forloop.counter0|add:1 }}{% endif %}
+                                {% endfor %}
+                            </h4>
+                            <p class="text-muted">Fair Matches (<60%)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function generateMatches() {
+    fetch('/api/generate-matches/', {
+        method: 'POST',
+        headers: {
+            'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value,
+            'Content-Type': 'application/json',
+        },
+    })
+    .then(response => response.json())
+    .then(data => {
+        alert(data.message);
+        location.reload();
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('Error generating matches');
+    });
+}
+</script>
+{% endblock %}
+

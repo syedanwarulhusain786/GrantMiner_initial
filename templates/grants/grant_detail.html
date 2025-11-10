@@ -1,0 +1,142 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ grant.title }} - Grant Matcher{% endblock %}
+
+{% block main_content %}
+<div class="row">
+    <div class="col-12">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'users:dashboard' %}">Dashboard</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'grants:grants_list' %}">All Grants</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{ grant.title|truncatewords:5 }}</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h2>{{ grant.title }}</h2>
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="badge bg-primary">{{ grant.source }}</span>
+                    <small class="text-muted">
+                        <i class="bi bi-clock"></i> {{ grant.created_at|timesince }} ago
+                    </small>
+                </div>
+            </div>
+            <div class="card-body">
+                <h5>Description</h5>
+                <p class="card-text">{{ grant.description }}</p>
+                
+                <h5>Eligibility</h5>
+                <p class="card-text">{{ grant.eligibility }}</p>
+                
+                <h5>Recipient Type</h5>
+                <p class="card-text">{{ grant.recipient_type }}</p>
+                
+                {% if grant.funding_amount %}
+                    <h5>Funding Amount</h5>
+                    <p class="card-text">{{ grant.funding_amount }}</p>
+                {% endif %}
+                
+                {% if grant.deadline %}
+                    <h5>Deadline</h5>
+                    <p class="card-text">
+                        <i class="bi bi-calendar"></i> {{ grant.deadline }}
+                    </p>
+                {% endif %}
+            </div>
+            <div class="card-footer">
+                <div class="d-flex justify-content-between align-items-center">
+                    <a href="{{ grant.link }}" target="_blank" class="btn btn-primary">
+                        <i class="bi bi-box-arrow-up-right"></i> Apply Now
+                    </a>
+                    <button class="btn btn-outline-success" onclick="addToMatches()">
+                        <i class="bi bi-heart"></i> Add to Matches
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="bi bi-info-circle"></i> Grant Information</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <strong>Source:</strong><br>
+                    <span class="badge bg-primary">{{ grant.source }}</span>
+                </div>
+                
+                <div class="mb-3">
+                    <strong>Created:</strong><br>
+                    {{ grant.created_at|date:"F d, Y" }}
+                </div>
+                
+                <div class="mb-3">
+                    <strong>Last Updated:</strong><br>
+                    {{ grant.updated_at|date:"F d, Y" }}
+                </div>
+                
+                {% if grant.funding_amount %}
+                    <div class="mb-3">
+                        <strong>Funding Amount:</strong><br>
+                        <span class="text-success fw-bold">{{ grant.funding_amount }}</span>
+                    </div>
+                {% endif %}
+                
+                {% if grant.deadline %}
+                    <div class="mb-3">
+                        <strong>Deadline:</strong><br>
+                        <span class="text-warning fw-bold">{{ grant.deadline }}</span>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="card mt-3">
+            <div class="card-header">
+                <h5><i class="bi bi-share"></i> Share</h5>
+            </div>
+            <div class="card-body">
+                <p>Share this grant opportunity with others:</p>
+                <div class="d-grid gap-2">
+                    <button class="btn btn-outline-primary btn-sm" onclick="shareGrant()">
+                        <i class="bi bi-link-45deg"></i> Copy Link
+                    </button>
+                    <button class="btn btn-outline-success btn-sm" onclick="emailGrant()">
+                        <i class="bi bi-envelope"></i> Email
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function addToMatches() {
+    // This would add the grant to user's matches
+    alert('Grant added to your matches!');
+}
+
+function shareGrant() {
+    navigator.clipboard.writeText(window.location.href).then(function() {
+        alert('Link copied to clipboard!');
+    });
+}
+
+function emailGrant() {
+    const subject = encodeURIComponent('Grant Opportunity: {{ grant.title }}');
+    const body = encodeURIComponent(`Check out this grant opportunity:\n\n{{ grant.title }}\n\n{{ grant.description|truncatewords:30 }}\n\nView details: ${window.location.href}`);
+    window.open(`mailto:?subject=${subject}&body=${body}`);
+}
+</script>
+{% endblock %}
+

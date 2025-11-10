@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+
+{% block title %}All Grants - Grant Matcher{% endblock %}
+
+{% block main_content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2><i class="bi bi-list-ul"></i> All Grants</h2>
+            <div>
+                <button class="btn btn-primary" onclick="loadGrants()">
+                    <i class="bi bi-arrow-clockwise"></i> Refresh Grants
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    {% if grants %}
+        {% for grant in grants %}
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ grant.title }}</h5>
+                        <p class="card-text text-muted">{{ grant.description|truncatewords:25 }}</p>
+                        
+                        <div class="mb-2">
+                            <span class="badge bg-primary">{{ grant.source }}</span>
+                            {% if grant.funding_amount %}
+                                <span class="badge bg-success">{{ grant.funding_amount }}</span>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="mb-2">
+                            <small class="text-muted">
+                                <i class="bi bi-building"></i> {{ grant.recipient_type }}
+                            </small>
+                        </div>
+                        
+                        {% if grant.deadline %}
+                            <div class="mb-2">
+                                <small class="text-muted">
+                                    <i class="bi bi-calendar"></i> Deadline: {{ grant.deadline }}
+                                </small>
+                            </div>
+                        {% endif %}
+                        
+                        <div class="mb-3">
+                            <small class="text-muted">
+                                <i class="bi bi-check-circle"></i> {{ grant.eligibility|truncatewords:10 }}
+                            </small>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <a href="{% url 'grants:grant_detail' grant.id %}" class="btn btn-outline-primary btn-sm">
+                                <i class="bi bi-eye"></i> View Details
+                            </a>
+                            <small class="text-muted">
+                                <i class="bi bi-clock"></i> {{ grant.created_at|timesince }} ago
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="col-12">
+            <div class="text-center py-5">
+                <i class="bi bi-inbox display-1 text-muted"></i>
+                <h3 class="text-muted mt-3">No Grants Available</h3>
+                <p class="text-muted">No grants have been loaded yet. Click the button below to load grants from scrapers.</p>
+                <button class="btn btn-primary" onclick="loadGrants()">
+                    <i class="bi bi-arrow-clockwise"></i> Load Grants
+                </button>
+            </div>
+        </div>
+    {% endif %}
+</div>
+
+<!-- Pagination -->
+{% if page_obj.has_other_pages %}
+    <nav aria-label="Grants pagination">
+        <ul class="pagination justify-content-center">
+            {% if page_obj.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page=1">&laquo; First</a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.previous_page_number }}">Previous</a>
+                </li>
+            {% endif %}
+            
+            <li class="page-item active">
+                <span class="page-link">
+                    Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+                </span>
+            </li>
+            
+            {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.next_page_number }}">Next</a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}">Last &raquo;</a>
+                </li>
+            {% endif %}
+        </ul>
+    </nav>
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function loadGrants() {
+    // This would load grants from scrapers
+    alert('Loading grants from scrapers...');
+    location.reload();
+}
+</script>
+{% endblock %}
+

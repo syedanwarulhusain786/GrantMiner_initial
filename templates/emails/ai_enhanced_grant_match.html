@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Enhanced Grant Match!</title>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f9ff;
+            color: #333;
+        }
+        .email-container {
+            max-width: 600px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+        .header {
+            background: linear-gradient(135deg, #6bb6ff 0%, #4a90e2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+        .ai-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 700;
+        }
+        .header p {
+            margin-top: 10px;
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        .content {
+            padding: 30px;
+            line-height: 1.6;
+            color: #555;
+        }
+        .ai-recommendation {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border-left: 4px solid #6bb6ff;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        .ai-recommendation::before {
+            content: "🤖 AI Analysis";
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            background: #6bb6ff;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .match-score {
+            display: inline-block;
+            background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 16px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(34, 197, 94, 0.3);
+        }
+        .grant-details {
+            background-color: #f8faff;
+            border-left: 4px solid #6bb6ff;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .grant-details h3 {
+            color: #4a90e2;
+            margin-top: 0;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+        .grant-details p {
+            margin: 8px 0;
+            font-size: 15px;
+        }
+        .action-items {
+            background-color: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .action-items h4 {
+            color: #f59e0b;
+            margin-top: 0;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+        .action-items ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+        .action-items li {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+        .urgency-high {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            color: #dc2626;
+        }
+        .urgency-medium {
+            background-color: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            color: #d97706;
+        }
+        .urgency-low {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            color: #16a34a;
+        }
+        .button-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+        .button {
+            display: inline-block;
+            background: linear-gradient(135deg, #6bb6ff 0%, #4a90e2 100%);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            box-shadow: 0 4px 10px rgba(74, 144, 226, 0.3);
+            transition: all 0.3s ease;
+            margin: 5px;
+        }
+        .button:hover {
+            background: linear-gradient(135deg, #4a90e2 0%, #6bb6ff 100%);
+            box-shadow: 0 6px 15px rgba(74, 144, 226, 0.4);
+        }
+        .button-secondary {
+            background: linear-gradient(135deg, #c084fc 0%, #a855f7 100%);
+            box-shadow: 0 4px 10px rgba(168, 85, 247, 0.3);
+        }
+        .button-secondary:hover {
+            background: linear-gradient(135deg, #a855f7 0%, #c084fc 100%);
+            box-shadow: 0 6px 15px rgba(168, 85, 247, 0.4);
+        }
+        .footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 12px;
+            color: #999;
+            border-top: 1px solid #eee;
+            margin-top: 20px;
+        }
+        .footer a {
+            color: #6bb6ff;
+            text-decoration: none;
+        }
+        .footer a:hover {
+            text-decoration: underline;
+        }
+        .strengths {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        .strengths h4 {
+            color: #16a34a;
+            margin-top: 0;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        .strengths ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+        .strengths li {
+            margin: 3px 0;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <div class="header">
+            <div class="ai-badge">🤖 AI-Powered</div>
+            <h1>Perfect Grant Match Found!</h1>
+            <p>Our AI has identified an exceptional opportunity tailored specifically for you.</p>
+        </div>
+        
+        <div class="content">
+            <p>Hello {{ user.first_name|default:user.username }},</p>
+            
+            <div class="ai-recommendation">
+                <span class="match-score">{{ match.match_score|floatformat:0 }}% Match</span>
+                <p><strong>AI Recommendation:</strong> {{ recommendation.recommendation|default:"This grant opportunity aligns perfectly with your profile and interests." }}</p>
+            </div>
+
+            <div class="grant-details">
+                <h3>{{ grant.title }}</h3>
+                <p><strong>Source:</strong> {{ grant.source }}</p>
+                {% if grant.funding_amount %}<p><strong>Funding:</strong> {{ grant.funding_amount }}</p>{% endif %}
+                {% if grant.deadline %}<p><strong>Deadline:</strong> {{ grant.deadline|date:"F j, Y" }}</p>{% endif %}
+                <p><strong>Description:</strong> {{ grant.description|truncatewords:40 }}</p>
+                <p><strong>Eligibility:</strong> {{ grant.eligibility|truncatewords:25 }}</p>
+            </div>
+
+            {% if recommendation.strengths %}
+            <div class="strengths">
+                <h4>🎯 Why This Match Works:</h4>
+                <ul>
+                    {% for strength in recommendation.strengths %}
+                    <li>{{ strength }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+
+            {% if recommendation.action_items %}
+            <div class="action-items">
+                <h4>📋 Your Action Plan:</h4>
+                <ul>
+                    {% for item in recommendation.action_items %}
+                    <li>{{ item }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+
+            {% if recommendation.urgency %}
+            <div class="urgency-{{ recommendation.urgency }}">
+                <p><strong>⏰ Urgency Level:</strong> {{ recommendation.urgency|title }}</p>
+                {% if recommendation.urgency == 'high' %}
+                <p>This opportunity has a tight deadline - act quickly!</p>
+                {% elif recommendation.urgency == 'medium' %}
+                <p>Good timing - you have adequate time to prepare.</p>
+                {% else %}
+                <p>No immediate rush - plan your application carefully.</p>
+                {% endif %}
+            </div>
+            {% endif %}
+
+            <div class="button-container">
+                <a href="{{ base_url }}{% url 'grants:grant_detail' grant.id %}" class="button">
+                    {{ recommendation.call_to_action|default:"View Grant Details" }}
+                </a>
+                <a href="{{ base_url }}{% url 'grants:matches' %}" class="button button-secondary">
+                    View All Matches
+                </a>
+            </div>
+
+            <p style="margin-top: 30px;">Best regards,</p>
+            <p>The Grant Matcher AI Team</p>
+        </div>
+        
+        <div class="footer">
+            <p>This match was powered by advanced AI analysis of your profile and grant requirements.</p>
+            <p>
+                <a href="{{ base_url }}{% url 'users:settings' %}">Manage your notification preferences</a> |
+                <a href="{{ base_url }}{% url 'users:logout' %}">Unsubscribe</a>
+            </p>
+            <p>&copy; {{ current_year }} Grant Matcher. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+</html>
